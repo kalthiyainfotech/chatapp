@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Single Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container-fluid chat-container">
+        <div class="row h-100">
+            <!-- Sidebar left icons -->
+            <div class="col-auto sidebar d-flex flex-column align-items-center sidebar-icons">
+                <a href="dashboard.html"><i class="bi bi-chat-dots"></i></a>
+                <a href="group.html"><i class="bi bi-people"></i></a>
+                <a href="call_history.html"><i class="bi bi-telephone-outbound"></i></a>
+
+                <div class="mt-auto d-flex flex-column align-items-center">
+                    <i class="bi bi-brightness-high mb-3"></i>
+
+                    <!-- Dropdown -->
+                    <div class="dropdown position-relative">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Profile"
+                            class="profile_pic mt-3 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                            style="cursor: pointer;">
+
+                        <ul class="dropdown-menu custom-dropdown-menu text-center">
+                            <li><a class="dropdown-item text-white" href="profile.html">Profile</a></li>
+                            <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Contacts -->
+            <div class="col-md-3 contacts-section d-flex flex-column p-sm-3 p-1">
+                <h6 class="mb-3 text-white mt-1">Chats</h6>
+                <div class="input-group input-group-sm mb-3">
+                    <span class="input-group-text text-white border-0 cus_srh">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control search-bar" placeholder="Search users...">
+                </div>
+                <small class="text-white">Recent <i class="bi bi-arrow-down-up"></i></small>
+
+
+                <div class="mt-2 flex-grow-1 overflow-auto position-relative">
+                    <div class="contact position-relative d-flex align-items-center gap-2">
+                        <!-- Image with status dot -->
+                        <div class="position-relative">
+                            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="" class="rounded-circle"
+                                width="50" height="50">
+                            <div class="position-absolute bottom-0 end-0 p-1">
+                                <span class="dot-custom-single"></span>
+                            </div>
+                        </div>
+
+                        <!-- Text content -->
+                        <div>
+                            <div class="fw-bold">Wade Warren (You)</div>
+                            <small>😊😊😊</small>
+                        </div>
+
+                        <!-- Time -->
+                        <small class="ms-auto text-secondary">11:03</small>
+                    </div>
+
+                    <div class="contact">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="">
+                        <div>
+                            <div class="fw-bold">Kathryn Murphy</div>
+                            <small>bn,mn,</small>
+                        </div>
+                        <small class="ms-auto text-secondary">09:53</small>
+                    </div>
+                    <div class="contact">
+                        <img src="https://randomuser.me/api/portraits/women/72.jpg" alt="">
+                        <div>
+                            <div class="fw-bold">Jenny Wilson</div>
+                            <small>bn,mn,</small>
+                        </div>
+                        <small class="ms-auto text-secondary">Tuesday</small>
+                    </div>
+                    <div class="contact">
+                        <img src="https://randomuser.me/api/portraits/men/61.jpg" alt="">
+                        <div>
+                            <div class="fw-bold">Albert Flores</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating pencil button INSIDE the contact list scroll area -->
+                    <button class="floating-btn position-absolute">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                </div>
+            </div>
+
+
+
+            <!-- Main chat/welcome area -->
+            <div class="col chat-main-single d-flex flex-column h-100">
+                <!-- Chat Header -->
+                <div class="chat-header d-flex align-items-center justify-content-between p-1">
+                    <!-- Profile Click Target -->
+                    <div class="d-flex align-items-center profile-clickable" data-bs-toggle="offcanvas"
+                        data-bs-target="#profileModal" style="cursor:pointer;">
+                        <img src="https://randomuser.me/api/portraits/women/72.jpg" alt="User"
+                            class="rounded-circle me-2" width="40" height="40">
+                        <div>
+                            <div class="fw-bold">Jenny Wilson</div>
+                            <small class="text-secondary">Offline</small>
+                        </div>
+                    </div>
+
+                    <!-- Right Side Icons -->
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-search icon-style mx-2"></i>
+                        <i class="bi bi-cast icon-style mx-2"></i>
+                        <i class="bi bi-camera-video icon-style mx-2"></i>
+                        <i class="bi bi-telephone icon-style mx-2"></i>
+                        <!-- Three Dots Dropdown -->
+                        <div class="dropdown chat-dropdown">
+                            <i class="bi bi-three-dots-vertical icon-style mx-2" data-bs-toggle="dropdown"
+                                role="button"></i>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-bell-slash"></i> Mute</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-archive"></i> Archive Chat</a>
+                                </li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-trash3"></i> Clear Chat</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-x-circle"></i> Delete Chat</a>
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-person-dash"></i>
+                                        Block</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Chat Messages -->
+                <div class="chat-body flex-grow-1 overflow-auto p-3" style="background-color: #141414;">
+                    <!-- Sender -->
+                    <div class="d-flex flex-column align-items-start mb-3">
+                        <!-- Date line with equal space on both sides -->
+                        <div class="d-flex justify-content-between align-items-center w-100 text-white-50 mb-5"
+                            style="font-size: 0.75rem;">
+                            <hr class="flex-grow-1 mt-5" style="border-color: #ddd; margin: 0;">
+                            <span class="mx-2 mt-5 text-white">13/04/25</span>
+                            <hr class="flex-grow-1 mt-5" style="border-color: #ddd; margin: 0;">
+                        </div>
+
+                        <!-- Time and clock icon -->
+                        <div class="d-flex align-items-center text-white-50 mb-1" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock me-1"></i> 10:08 AM
+                        </div>
+
+                        <!-- Message bubble with reaction icon -->
+                        <div class="d-flex align-items-center">
+                            <div class="px-3 py-2 rounded-pill text-white me-2"
+                                style="background-color: #6c5ce7; max-width: 100%;">
+                                Hello!
+                            </div>
+                            <i class="bi bi-emoji-smile text-white-50" style="font-size: 1rem;"></i>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                    <div class="d-flex flex-column align-items-end mb-3 position-relative">
+                        <!-- Time -->
+                        <div class="text-white-50 d-flex align-items-center" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock me-1"></i> 10:31 AM
+                        </div>
+
+                        <!-- Message bubble -->
+                        <div id="chatMessage" class="px-3 py-2 rounded-pill text-white bg-primary position-relative"
+                            style="max-width: 100%; cursor: context-menu;">
+                            Hello!
+                        </div>
+
+                        <!-- Popup Menu -->
+                        <div id="popupMenu" class="text-white rounded shadow position-absolute"
+                            style="display:none; right:0; top:100%; width:150px; background-color: #2C2C2C; z-index: 1000;">
+
+                            <button class="w-100 text-start btn text-white p-2 border-0 bg-transparent">
+                                <i class="bi bi-pencil me-2"></i>Edit
+                            </button>
+
+                            <button class="w-100 text-start btn text-white p-2 border-0 bg-transparent">
+                                <i class="bi bi-reply me-2"></i>Reply
+                            </button>
+
+                            <button class="w-100 text-start btn text-white p-2 border-0 bg-transparent">
+                                <i class="bi bi-forward me-2"></i>Forward
+                            </button>
+
+                            <button class="w-100 text-start btn text-white p-2 border-0 bg-transparent">
+                                <i class="bi bi-clipboard me-2"></i>Copy
+                            </button>
+
+                            <button class="w-100 text-start btn text-danger p-2 border-0 bg-transparent">
+                                <i class="bi bi-trash me-2"></i>Remove
+                            </button>
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="d-flex flex-column align-items-end mb-3">
+                        <div class="d-flex justify-content-between align-items-center w-100 text-white-50 mb-5"
+                            style="font-size: 0.75rem;">
+                            <hr class="flex-grow-1 mt-5" style="border-color: #ddd; margin: 0;">
+                            <span class="mx-2 mt-5 text-white">Today</span>
+                            <hr class="flex-grow-1 mt-5" style="border-color: #ddd; margin: 0;">
+                        </div>
+                        <div class="d-flex align-items-center text-white-50 mb-1" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock me-1"></i> 10:31 AM
+                        </div>
+
+                        <!-- Image only -->
+                        <div class="d-flex align-items-center">
+                            <img src="https://cdn.nur.kz/images/1120/9b0d1fd99eed658f.jpeg" alt="Receiver Image"
+                                class="me-2"
+                                style="width: 282px; height: 268px; border: 4px solid #6366f1; border-radius: 15px;">
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex flex-column align-items-start mb-3">
+                        <!-- Time and clock icon -->
+                        <div class="d-flex align-items-center text-white-50 mb-1" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock me-1"></i> 10:08 AM
+                        </div>
+
+                        <!-- Wrapper with relative position -->
+                        <div class="position-relative d-inline-block me-2">
+                            <!-- Image container with hidden overflow -->
+                            <div
+                                style="border: 4px solid #6366f1; border-radius: 15px; overflow: hidden; width: 282px; height: 268px; position: relative;">
+
+                                <!-- Blur overlay (50%) -->
+                                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                                           background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px);
+                                           z-index: 1;">
+                                </div>
+
+                                <!-- Image -->
+                                <img src="https://cdn.nur.kz/images/1120/9b0d1fd99eed658f.jpeg" alt="Sender Image"
+                                    style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+                                <!-- Download icon in center -->
+                                <div
+                                    style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;">
+                                    <div
+                                        style="background-color: white; border-radius: 100%; padding: 7px 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                                        <i class="bi bi-download" style="color: #6366f1; font-size: 1.0rem;"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Emoji icon outside image box -->
+                            <i class="bi bi-emoji-smile position-absolute text-secondary"
+                                style="top: 0px; right: -20px; z-index: 3;"></i>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-end mb-3 position-relative">
+                        <!-- Time -->
+                        <div class="text-white-50 d-flex align-items-center" style="font-size: 0.75rem;">
+                            <i class="bi bi-clock me-1"></i> 10:31 AM
+                        </div>
+
+                        
+                        <div class="missed-call-container">
+                            <div class="call-icon">
+                                <i class="bi bi-telephone-x mt-1"></i>
+                            </div>
+                            <div class="call-info">
+                                <div class="call-title">Missed Video Call</div>
+                                <div class="call-details">
+                                    <span>0 Sec</span>
+                                    <span class="call-time">00:03</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="missed-call-container">
+                            <div class="call-icon">
+                                <i class="bi bi-telephone-x mt-1"></i>
+                            </div>
+                            <div class="call-info">
+                                <div class="call-title">Missed Video Call</div>
+                                <div class="call-details">
+                                    <span>0 Sec</span>
+                                    <span class="call-time">00:03</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="missed-call-container">
+                            <div class="call-icon">
+                                <i class="bi bi-telephone-x mt-1"></i>
+                            </div>
+                            <div class="call-info">
+                                <div class="call-title">Missed Video Call</div>
+                                <div class="call-details">
+                                    <span>0 Sec</span>
+                                    <span class="call-time">00:03</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-footer p-3">
+                    <form class="d-flex align-items-center">
+                        <input type="text" class="form-control me-2 custom_input text-white"
+                            placeholder="Type a message...">
+
+                        <a href="#" class="text-white mx-2 icon-btn"><i class="bi bi-emoji-smile"></i></a>
+                        <a href="#" class="text-white mx-2 icon-btn"><i class="bi bi-paperclip"></i></a>
+                        <a href="#" class="text-white mx-2 icon-btn"><i class="bi bi-mic"></i></a>
+                        <a href="#" class="text-primary mx-2 icon-btn"><i class="bi bi-send"></i></a>
+                    </form>
+                </div>
+
+                <!-- Main Canvas (Profile) -->
+                <div class="offcanvas offcanvas-end custome_canvas text-white" tabindex="-1" id="profileModal"
+                    aria-labelledby="profileModalLabel">
+                    <div class="offcanvas-header border-bottom border-secondary">
+                        <h5 class="offcanvas-title" id="profileModalLabel">Profile</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body text-center">
+                        <div class="position-relative d-inline-block">
+                            <img src="https://randomuser.me/api/portraits/women/72.jpg" class="rounded-circle mb-3 mt-3"
+                                width="100" height="100" alt="User">
+                            <div class="position-absolute bottom-0 end-0 p-2">
+                                <span class="dot-custom"></span>
+                            </div>
+                        </div>
+                        <h6 class="mb-1">Jenny Wilson</h6>
+
+                        <div class="d-flex justify-content-center gap-3 mb-3 mt-5">
+                            <button
+                                class="btn d-flex flex-column align-items-center justify-content-center text-white border-0"
+                                style="width:150px; height:70px; background-color:#1A1A1A;">
+                                <i class="bi bi-telephone mb-1" style="font-size: 1.2rem;"></i>
+                                <span style="font-size: 0.9rem;">Voice Call</span>
+                            </button>
+                            <a href="video_call.html" class="text-decoration-none">
+                                <button
+                                    class="btn d-flex flex-column align-items-center justify-content-center text-white border-0"
+                                    style="width:150px; height:70px; background-color:#1A1A1A;">
+                                    <i class="bi bi-camera-video mb-1" style="font-size: 1.2rem;"></i>
+                                    <span style="font-size: 0.9rem;">Video Call</span>
+                                </button>
+                            </a>
+                        </div>
+
+                        <div class="about-box text-start p-3 mt-4 rounded m-auto"
+                            style="background-color: #373737; width: 320px;">
+                            <h6 class="mb-3 pb-2"><i class="bi bi-info-circle"></i> About</h6>
+
+                            <div class="mb-2">
+                                <strong class="text-secondary fw-medium">Name</strong>
+                                <p class="mb-0">Jenny Wilson</p>
+                            </div>
+                            <div class="mb-2">
+                                <strong class="text-secondary fw-medium">About</strong>
+                                <p class="mb-0">I am here....</p>
+                            </div>
+                            <div class="mb-2">
+                                <strong class="text-secondary fw-medium">Mobile Number</strong>
+                                <p class="mb-0 border-bottom border-secondary">+1 234 567 8901</p>
+                            </div>
+                            <div class="mb-2 m-3">
+                                <div class="dropdown">
+                                    <a class="d-flex justify-content-between align-items-center text-white text-decoration-none"
+                                        href="#" role="button" id="attachedFilesDropdown" data-bs-toggle="offcanvas"
+                                        data-bs-target="#mediaViewer" aria-expanded="false" style="cursor:pointer;">
+                                        <strong><i class="bi bi-paperclip me-2"></i>Attached Files</strong>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-box text-start p-2 mt-4 rounded m-auto"
+                            style="background-color: #1A1A1A; width: 320px;">
+                            <div class="d-flex justify-content-between align-items-center mb-2 mt-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-bell-fill text-white me-2"></i>
+                                    <label class="form-check-label text-white m-0"
+                                        for="notificationToggle">Notifications</label>
+                                </div>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input" type="checkbox" id="notificationToggle" checked>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-box text-start p-2 mt-4 rounded m-auto"
+                            style="background-color: #1A1A1A; width: 320px;">
+                            <div class="d-flex justify-content-between align-items-center mb-2 mt-2">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-slash-circle-fill text-danger me-2"></i>
+                                    <label class="form-check-label text-danger m-0"
+                                        for="notificationToggle">Block</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Sub Canvas (Media Viewer) -->
+                <div class="offcanvas offcanvas-end custome_canvas text-white" tabindex="-1" id="mediaViewer"
+                    aria-labelledby="mediaViewerLabel">
+                    <div class="offcanvas-header border-bottom border-secondary">
+                        <h5 class="offcanvas-title" id="mediaViewerLabel">Attach Files</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                            aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <!-- Media Tab Navigation -->
+                        <ul class="nav nav-pills mb-3 custom-nav" id="mediaTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="media-tab" data-bs-toggle="pill" href="#media" role="tab"
+                                    aria-controls="media" aria-selected="true">Media</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="docs-tab" data-bs-toggle="pill" href="#docs" role="tab"
+                                    aria-controls="docs" aria-selected="false">Docs</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="links-tab" data-bs-toggle="pill" href="#links" role="tab"
+                                    aria-controls="links" aria-selected="false">Links</a>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="mediaTabsContent">
+                            <div class="tab-pane fade show active cus_img" id="media" role="tabpanel"
+                                aria-labelledby="media-tab">
+                                <!-- Media Grouping -->
+                                <div class="media-group">
+                                    <h6>Today</h6>
+                                    <div class="row g-3">
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=bd64667f262bea69340bce32675004a55946188a-5325461-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media1">
+                                        </div>
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=e5d0c820a37c7741851b7624558b4e44231f6bfa-5042033-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media2">
+                                        </div>
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/get-mpic/1626700/img_id7130338662859394176.jpeg/orig"
+                                                class="img-fluid img-thumbnail" alt="media3">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="media-group mt-4">
+                                    <h6>Yesterday</h6>
+                                    <div class="row g-3">
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=32b83839c1f87754368fb3c4b0d44f39925e232f764506e1-12715029-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media5">
+                                        </div>
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=30a3c406d35db1f4026d84be299d015fd1425465-8544532-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media6">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="media-group mt-4">
+                                    <h6>10 April 2025</h6>
+                                    <div class="row g-3">
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=8b0fd10449476455dc745118e8d905d95c174a5f-5232186-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media7">
+                                        </div>
+                                        <div class="col-4">
+                                            <img src="https://avatars.mds.yandex.net/i?id=e435ab4b10200a9303e42737c06fa1fd093f71e3-5480291-images-thumbs&n=13"
+                                                class="img-fluid img-thumbnail" alt="media8">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="docs" role="tabpanel" aria-labelledby="docs-tab">
+                                <h6 class="text-light mb-3">Today</h6>
+                                <div class="doc-list">
+                                    <div class="doc-item">
+                                        <img src="https://img.icons8.com/color/48/000000/pdf.png" alt="pdf" />
+                                        <div>
+                                            <strong>File123.pdf</strong>
+                                            <p>• 1 Page • 10 MB • pdf</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="https://img.icons8.com/color/48/000000/word.png" alt="docx" />
+                                        <div>
+                                            <strong>File123.docx</strong>
+                                            <p>• 547.8 KB • docx</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="https://img.icons8.com/color/48/000000/zip.png" alt="zip" />
+                                        <div>
+                                            <strong>HelloWorld.zip</strong>
+                                            <p>• 547.8 KB • zip</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="img/e.png" alt="xlsx" />
+                                        <div>
+                                            <strong>Rules.xlsx</strong>
+                                            <p>• 547.8 KB • xlsx</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="https://img.icons8.com/ios-filled/50/ffffff/apk.png" alt="apk" />
+                                        <div>
+                                            <strong>Candy Crash.apk</strong>
+                                            <p>• 547.8 KB • apk</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="img/g.png" alt="jpg" />
+                                        <div>
+                                            <strong>IMG123_456.jpg</strong>
+                                            <p>• 547.8 KB • jpg</p>
+                                        </div>
+                                    </div>
+                                    <div class="doc-item">
+                                        <img src="img/mp.png" alt="mp3" />
+                                        <div>
+                                            <strong>AUD123_456.mp3</strong>
+                                            <p>• 547.8 KB • mp3</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="tab-pane fade" id="links" role="tabpanel" aria-labelledby="links-tab">
+                                <div class="mt-3">
+                                    <h6 class="text-muted mb-3">Today</h6>
+
+                                    <!-- Link item -->
+                                    <div class="d-flex align-items-center rounded p-2 mb-2"
+                                        style="background-color: #1A1A1A;">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Link Icon"
+                                            width="30" height="30" class="me-2">
+                                        <div>
+                                            <p class="mb-0 text-white small">https://demoqa.com/https://demoqa.com/</p>
+                                            <small class="text-secondary">• www.example.com</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Repeat link items -->
+                                    <div class="d-flex align-items-center rounded p-2 mb-2"
+                                        style="background-color: #1A1A1A;">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/25/25694.png" alt="Link Icon"
+                                            width="30" height="30" class="me-2">
+                                        <div>
+                                            <p class="mb-0 text-white small">https://demoqa.com/https://demoqa.com/</p>
+                                            <small class="text-secondary">• www.example.com</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Example with custom thumbnail -->
+                                    <div class="d-flex align-items-center rounded p-2 mb-2"
+                                        style="background-color: #1A1A1A;">
+                                        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968520.png"
+                                            alt="Miro Logo" width="30" height="30" class="me-2">
+                                        <div>
+                                            <p class="mb-0 text-white small">https://demoqa.com/https://demoqa.com/</p>
+                                            <small class="text-secondary">• www.example.com</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        const chatMessage = document.getElementById("chatMessage");
+        const popupMenu = document.getElementById("popupMenu");
+
+        chatMessage.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+            popupMenu.style.display = "block";
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!popupMenu.contains(e.target)) {
+                popupMenu.style.display = "none";
+            }
+        });
+    </script>
+</body>
+
+</html>
